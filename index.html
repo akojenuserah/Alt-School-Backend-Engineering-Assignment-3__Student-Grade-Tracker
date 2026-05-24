@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grade Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="logo-mark">GT</div>
+        <div>
+          <h1>Grade Tracker</h1>
+          <p class="tagline">Student performance at a glance</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+
+      <!-- LEFT COLUMN -->
+      <aside class="sidebar">
+
+        <section class="card form-card">
+          <h2 class="card-title">Add Student</h2>
+
+          <div class="field">
+            <label for="student-name">Student Name</label>
+            <input type="text" id="student-name" placeholder="e.g. Ada Lovelace" autocomplete="off"/>
+          </div>
+
+          <div class="field">
+            <label for="student-grade">Grade <span class="label-hint">(0 – 100)</span></label>
+            <input type="number" id="student-grade" placeholder="e.g. 87" min="0" max="100"/>
+          </div>
+
+          <p class="error-msg" id="error-msg" aria-live="polite"></p>
+
+          <button class="btn-add" id="btn-add">
+            <span class="btn-icon">+</span> Add Student
+          </button>
+        </section>
+
+        <!-- Stats -->
+        <section class="card stats-card">
+          <h2 class="card-title">Overview</h2>
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Students</span>
+              <span class="stat-value" id="stat-count">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Average</span>
+              <span class="stat-value" id="stat-avg">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Highest</span>
+              <span class="stat-value" id="stat-high">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Lowest</span>
+              <span class="stat-value" id="stat-low">—</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- RIGHT COLUMN -->
+      <section class="content-area">
+
+        <div class="table-header">
+          <h2 class="section-title">Student Records</h2>
+          <span class="above-avg-legend">
+            <span class="dot dot--above"></span> Above average
+          </span>
+        </div>
+
+        <div class="table-wrapper" id="table-wrapper">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">📋</div>
+            <p>No students added yet.</p>
+            <p class="empty-sub">Fill out the form to get started.</p>
+          </div>
+
+          <table class="student-table" id="student-table" aria-label="Student grades">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Band</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="student-tbody">
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+=======
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Registration Form</title>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+
+  <div class="wrapper">
+    <div class="header">
+      <p class="eyebrow">Create Account</p>
+        <h1>Welcome to <span>Register</span></h1>
+        <p>Fill in the form below. All fields are required.</p>
+    </div>
+
+    <div class="card">
+          <!-- Success banner (shown on valid submit) -->
+      <div class="success-banner" id="successBanner">
+          <span>✓</span>
+            <span>Registration successful! Welcome aboard.</span>
+          </div>
+
+          <form id="regForm" novalidate>
+
+            <!-- Full Name -->
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="fullName"
+                  placeholder="e.g. John Doe"
+                                  />
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="field">
+              <label for="email">Email Address</label>
+              <div class="input-wrap">
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="johndoe@domain.com"
+                  
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="password"
+                  class="pw-field"
+                  placeholder="Create a strong password"
+                  autocomplete="new-password"
+                />
+                <button type="button" class="toggle-pw" onclick="togglePw('password', this)" >
+                  Show
+                </button>
+              </div>
+              <div class="strength-bar">
+                <span id="sb1"></span><span id="sb2"></span
+                ><span id="sb3"></span><span id="sb4"></span>
+              </div>
+              <p class="strength-label" id="strengthLabel">Enter a password</p>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="field">
+              <label for="confirmPassword">Confirm Password</label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  class="pw-field"
+                  placeholder="Re-enter your password"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="toggle-pw"
+                  onclick="togglePw('confirmPassword', this)"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <!-- Age -->
+            <div class="field">
+              <label for="age">Age</label>
+              <div class="input-wrap">
+                <input
+                  type="number"
+                  id="age"
+                  placeholder="Must be 18 or older"
+                  min="0"
+                  max="120"
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="btn">Create Account →</button>
+          </form>
+        </div>
+
+        <p class="footer-note">
+          Already have an account? <a href="#">Sign in</a>
+        </p>
+      </div>
+    </form>
+  </body>
+</html>
+>>>>>>> da697fd2efb690af6e7f3948e1b9dad808fcd658
